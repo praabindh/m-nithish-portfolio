@@ -3,7 +3,7 @@ import Reveal from './Reveal'
 
 const plans = [
   { name: 'Starter', price: '₹9,999', description: 'For professionals building a consistent, credible presence.', features: ['4 Premium Reels', 'Basic Strategy', 'Caption Writing', 'Monthly Report', 'One Shoot Day'] },
-  { name: 'Growth', price: '₹15,000', popular: true, description: 'A complete content engine for brands ready to accelerate.', features: ['12 Premium Reels', '16 Social Media Posts', 'Full Content Strategy', 'Monthly Content Calendar', 'Script Writing', 'One Shoot Day (4 Hours)', 'Instagram Management', 'Caption Writing', 'Priority Support', 'Monthly Analytics'] },
+  { name: 'Growth', price: '₹15,999', popular: true, description: 'A complete content engine for brands ready to accelerate.', features: ['12 Premium Reels', '16 Social Media Posts', 'Full Content Strategy', 'Monthly Content Calendar', 'Script Writing', 'One Shoot Day (4 Hours)', 'Instagram Management', 'Caption Writing', 'Priority Support', 'Monthly Analytics'] },
   { name: 'Premium', price: '₹27,999', description: 'End-to-end creative partnership with maximum momentum.', features: ['Everything in Growth', '16+ Premium Reels', '20+ Creative Posts', '2 Long-form YouTube Videos', 'Complete Social Management', 'Advanced Brand Strategy', '2 Shoot Days', 'Custom Motion Graphics', 'Priority Revisions', 'WhatsApp Priority Support', 'Monthly Growth Consultation'] },
 ]
 
