@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, Menu, Play, X } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import ThemeToggle from './ThemeToggle'
 
 const HERO_VIDEO =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4'
@@ -67,7 +68,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.08)_45%,rgba(0,0,0,.85))]" />
 
       <header className="relative z-30 px-4 py-5 md:px-6 md:py-6">
-        <nav className="liquid-glass mx-auto flex max-w-7xl items-center justify-between rounded-full px-5 py-3 md:px-6" aria-label="Main navigation">
+        <nav className="hero-glass mx-auto flex max-w-7xl items-center justify-between rounded-full px-5 py-3 md:px-6" aria-label="Main navigation">
           <a href="#home" className="flex items-center gap-3 text-white">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-xs font-bold text-black">MN</span>
             <span className="font-semibold tracking-tight">M. Nithish</span>
@@ -77,15 +78,18 @@ export default function Hero() {
               <a key={link} href={`#${link.toLowerCase()}`} className="text-xs font-medium text-white/60 transition-colors hover:text-white">{link}</a>
             ))}
           </div>
-          <a href="#contact" className="hidden items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition-transform hover:scale-105 sm:flex">
-            Book a call <ArrowRight size={15} />
-          </a>
-          <button className="text-white lg:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-            {menuOpen ? <X /> : <Menu />}
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <a href="#contact" className="hidden items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition-transform hover:scale-105 sm:flex">
+              Book a call <ArrowRight size={15} />
+            </a>
+            <button className="text-white lg:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
         </nav>
         {menuOpen && (
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="liquid-glass mx-auto mt-3 max-w-7xl rounded-3xl p-5 lg:hidden">
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="hero-glass mx-auto mt-3 max-w-7xl rounded-3xl p-5 lg:hidden">
             {navLinks.map((link) => (
               <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setMenuOpen(false)} className="block border-b border-white/10 py-3 text-sm text-white/80 last:border-0">{link}</a>
             ))}
@@ -106,7 +110,7 @@ export default function Hero() {
           </p>
           <div className="flex items-center gap-3">
             <a href="#portfolio" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-105"><Play size={15} fill="currentColor" /> View my work</a>
-            <a href="#about" className="liquid-glass rounded-full p-3.5 text-white" aria-label="Scroll to about"><ArrowDown size={18} /></a>
+            <a href="#about" className="hero-glass rounded-full p-3.5 text-white" aria-label="Scroll to about"><ArrowDown size={18} /></a>
           </div>
         </motion.div>
       </div>

@@ -5,16 +5,81 @@
 @tailwind utilities;
 
 @layer base {
+  :root,
+  :root[data-theme='dark'] {
+    --page: #000000;
+    --surface: #050505;
+    --card: #0b0b0b;
+    --text: #ffffff;
+    --text-80: rgba(255, 255, 255, 0.8);
+    --text-65: rgba(255, 255, 255, 0.65);
+    --text-45: rgba(255, 255, 255, 0.45);
+    --text-35: rgba(255, 255, 255, 0.35);
+    --text-20: rgba(255, 255, 255, 0.2);
+    --line: rgba(255, 255, 255, 0.1);
+    --soft: rgba(255, 255, 255, 0.05);
+    --accent: #e8b45e;
+    --glass-bg: rgba(255, 255, 255, 0.012);
+    --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    --glass-edge-strong: rgba(255, 255, 255, 0.45);
+    --glass-edge-soft: rgba(255, 255, 255, 0.15);
+    --popular-bg: #ffffff;
+    --popular-text: #000000;
+    --popular-muted: rgba(0, 0, 0, 0.55);
+    --popular-faint: rgba(0, 0, 0, 0.4);
+    --popular-button-bg: #000000;
+    --popular-button-text: #ffffff;
+    --cta-bg: #f5f2ed;
+    --cta-text: #111111;
+    --cta-muted: rgba(0, 0, 0, 0.55);
+    --cta-faint: rgba(0, 0, 0, 0.4);
+    --cta-border: rgba(0, 0, 0, 0.15);
+    --cta-button-bg: #000000;
+    --cta-button-text: #ffffff;
+  }
+
+  :root[data-theme='light'] {
+    --page: #f5f2ed;
+    --surface: #ebe6de;
+    --card: #ffffff;
+    --text: #171614;
+    --text-80: rgba(23, 22, 20, 0.8);
+    --text-65: rgba(23, 22, 20, 0.65);
+    --text-45: rgba(23, 22, 20, 0.5);
+    --text-35: rgba(23, 22, 20, 0.4);
+    --text-20: rgba(23, 22, 20, 0.22);
+    --line: rgba(23, 22, 20, 0.12);
+    --soft: rgba(23, 22, 20, 0.06);
+    --accent: #ad7317;
+    --glass-bg: rgba(255, 255, 255, 0.64);
+    --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 12px 40px rgba(63, 46, 21, 0.06);
+    --glass-edge-strong: rgba(81, 61, 31, 0.28);
+    --glass-edge-soft: rgba(81, 61, 31, 0.09);
+    --popular-bg: #171614;
+    --popular-text: #ffffff;
+    --popular-muted: rgba(255, 255, 255, 0.65);
+    --popular-faint: rgba(255, 255, 255, 0.42);
+    --popular-button-bg: #ffffff;
+    --popular-button-text: #111111;
+    --cta-bg: #171614;
+    --cta-text: #ffffff;
+    --cta-muted: rgba(255, 255, 255, 0.62);
+    --cta-faint: rgba(255, 255, 255, 0.42);
+    --cta-border: rgba(255, 255, 255, 0.18);
+    --cta-button-bg: #ffffff;
+    --cta-button-text: #111111;
+  }
+
   html {
     scroll-behavior: smooth;
-    background: #000;
+    background: var(--page);
   }
 
   body {
     margin: 0;
     min-width: 320px;
-    background: #000;
-    color: #fff;
+    background: var(--page);
+    color: var(--text);
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -25,19 +90,34 @@
   }
 
   ::selection {
-    background: rgba(255, 255, 255, 0.92);
-    color: #000;
+    background: var(--text);
+    color: var(--page);
   }
 }
 
 @layer components {
+  .theme-bg { background-color: var(--page); }
+  .theme-surface { background-color: var(--surface); }
+  .theme-card { background-color: var(--card); }
+  .theme-text { color: var(--text); }
+  .theme-text-80 { color: var(--text-80); }
+  .theme-text-65 { color: var(--text-65); }
+  .theme-text-45 { color: var(--text-45); }
+  .theme-text-35 { color: var(--text-35); }
+  .theme-text-20 { color: var(--text-20); }
+  .theme-border { border-color: var(--line); }
+  .theme-line-bg { background-color: var(--line); }
+  .theme-soft-bg { background-color: var(--soft); }
+  .theme-accent { color: var(--accent); }
+  .theme-dot-bg { background-color: var(--page); }
+
   .liquid-glass {
-    background: rgba(255, 255, 255, 0.01);
+    background: var(--glass-bg);
     background-blend-mode: luminosity;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: none;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    box-shadow: var(--glass-shadow);
     position: relative;
     overflow: hidden;
   }
@@ -50,12 +130,12 @@
     padding: 1.4px;
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.15) 20%,
+      var(--glass-edge-strong) 0%,
+      var(--glass-edge-soft) 20%,
       rgba(255, 255, 255, 0) 40%,
       rgba(255, 255, 255, 0) 60%,
-      rgba(255, 255, 255, 0.15) 80%,
-      rgba(255, 255, 255, 0.45) 100%
+      var(--glass-edge-soft) 80%,
+      var(--glass-edge-strong) 100%
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -66,6 +146,22 @@
   .font-instrument {
     font-family: 'Instrument Serif', serif;
   }
+
+  .hero-glass {
+    background: rgba(8, 8, 8, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  }
+}
+
+body,
+main,
+section,
+footer,
+.liquid-glass {
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
 }
 
 @keyframes marquee {

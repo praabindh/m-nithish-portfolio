@@ -13,7 +13,7 @@ export default function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 28, restDelta: 0.001 })
 
   return (
-    <main className="min-h-screen overflow-clip bg-black">
+    <main className="theme-bg min-h-screen overflow-clip">
       <motion.div className="fixed inset-x-0 top-0 z-[100] h-[2px] origin-left bg-[#e8b45e]" style={{ scaleX }} />
       <Hero />
       <AboutSection />
